@@ -1,0 +1,49 @@
+name: Publish SEO 1.1.1 to WordPress.org
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wporg-seo-1-1-1
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'agapovdevaks/agapovdev-seo'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and prepare release
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '736fbb57b8b02cf9469c3be945d0fb6cc027c5c0688e8219cd55ed844a35b034  AGAPOVDEV-SEO-1.1.1-SVN-ready.zip' | sha256sum -c -
+          unzip -q AGAPOVDEV-SEO-1.1.1-SVN-ready.zip -d "$RUNNER_TEMP/release"
+          sudo apt-get update -qq
+          sudo apt-get install -y subversion
+          svn checkout https://plugins.svn.wordpress.org/agapovdev-seo/ "$RUNNER_TEMP/wporg" --non-interactive
+          cd "$RUNNER_TEMP/wporg"
+          test -z "$(ls -A trunk)"
+          test -z "$(ls -A assets)"
+          test ! -e tags/1.1.1
+          cp -a "$RUNNER_TEMP/release/trunk/." trunk/
+          cp -a "$RUNNER_TEMP/release/assets/." assets/
+          cp -a "$RUNNER_TEMP/release/tags/1.1.1" tags/
+          svn add --force trunk assets tags/1.1.1
+          svn propset svn:mime-type image/png assets/*.png
+          svn status
+      - name: Publish to the approved plugin directory
+        shell: bash
+        env:
+          WPORG_SVN_PASSWORD: ${{ secrets.WPORG_SVN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          test -n "$WPORG_SVN_PASSWORD" || { echo 'Missing repository secret WPORG_SVN_PASSWORD'; exit 1; }
+          cd "$RUNNER_TEMP/wporg"
+          printf '%s\n' "$WPORG_SVN_PASSWORD" | svn commit trunk assets tags/1.1.1 --username agapovdev --password-from-stdin --non-interactive --no-auth-cache -m 'Initial release of AGAPOVDEV SEO 1.1.1'
+      - name: Verify public SVN files
+        run: |
+          svn cat https://plugins.svn.wordpress.org/agapovdev-seo/trunk/readme.txt --non-interactive | head -n 20
+          svn ls https://plugins.svn.wordpress.org/agapovdev-seo/assets/ --non-interactive
+          svn ls https://plugins.svn.wordpress.org/agapovdev-seo/tags/1.1.1/ --non-interactive
