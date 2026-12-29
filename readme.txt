@@ -11,6 +11,9 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 A privacy-friendly SEO toolkit with metadata, social previews, schema, redirects, 404 monitoring and a local SEO Safety Audit.
 
 == Description ==
+
+[Telegram support](https://t.me/AgapovDevSupportBot)
+
 AGAPOVDEV SEO is an independent, privacy-friendly SEO toolkit for WordPress. Its core tools run locally on your WordPress site: no telemetry, licence checks, cloud account or remote executable code.
 
 = Highlights =
