@@ -26,4 +26,4 @@ The plugin's core features are local; no telemetry or external API calls. The op
 
 GPL-2.0-or-later. See [LICENSE](LICENSE) and [readme.txt](readme.txt) for the original release documentation and changelog.
 
-Website: https://agapov.dev/ · Support: https://t.me/akscoder · Bug reports: GitHub Issues.
+Website: https://agapov.dev/ · Support: https://t.me/AgapovDevSupportBot · Bug reports: GitHub Issues.
