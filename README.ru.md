@@ -26,4 +26,4 @@
 
 GPL-2.0-or-later. См. [LICENSE](LICENSE) и [readme.txt](readme.txt) с оригинальной документацией и историей изменений.
 
-Сайт: https://agapov.dev/ · Поддержка: https://t.me/akscoder · Ошибки: GitHub Issues.
+Сайт: https://agapov.dev/ · Поддержка: https://t.me/AgapovDevSupportBot · Ошибки: GitHub Issues.
